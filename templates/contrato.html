@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-center">Contrato de Arrendamiento</h1>
+    <p class="text-center">Complete los siguientes campos para generar el documento</p>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('contrato') }}">
+        <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+                <label for="fecha" class="form-label">Fecha del contrato</label>
+                <input type="date" class="form-control" id="fecha" name="fecha" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="cliente" class="form-label">Nombre completo del arrendatario</label>
+                <input type="text" class="form-control" id="cliente" name="cliente" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="dni_cliente" class="form-label">DNI/NIE del arrendatario</label>
+            <input type="text" class="form-control" id="dni_cliente" name="dni_cliente" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="propietario" class="form-label">Nombre completo del propietario</label>
+            <input type="text" class="form-control" id="propietario" name="propietario" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="dni_propietario" class="form-label">DNI/NIE del propietario</label>
+            <input type="text" class="form-control" id="dni_propietario" name="dni_propietario" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="direccion" class="form-label">Dirección completa de la propiedad</label>
+            <input type="text" class="form-control" id="direccion" name="direccion" required>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+                <label for="precio" class="form-label">Precio mensual (€)</label>
+                <input type="number" step="0.01" class="form-control" id="precio" name="precio" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="tipo_contrato" class="form-label">Tipo de contrato</label>
+                <select class="form-select" id="tipo_contrato" name="tipo_contrato" required>
+                    <option value="anual">Anual</option>
+                    <option value="temporada">Temporada</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+                <label for="fecha_inicio" class="form-label">Fecha de inicio</label>
+                <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="fecha_fin" class="form-label">Fecha de finalización</label>
+                <input type="date" class="form-control" id="fecha_fin" name="fecha_fin" required>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+                <label for="deposito" class="form-label">Depósito (meses de renta)</label>
+                <input type="number" step="0.5" class="form-control" id="deposito" name="deposito" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="comision_agencia" class="form-label">Comisión de agencia (€)</label>
+                <input type="number" step="0.01" class="form-control" id="comision_agencia" name="comision_agencia" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="iban" class="form-label">IBAN para el pago de la renta</label>
+            <input type="text" class="form-control" id="iban" name="iban" placeholder="ESXX XXXX XXXX XX XXXXXXXXXX" required>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary me-md-2">Volver</a>
+            <button type="submit" class="btn btn-primary">Generar Contrato</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Establecer fechas por defecto
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date();
+    const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, today.getDate());
+    
+    document.getElementById('fecha').value = today.toISOString().split('T')[0];
+    document.getElementById('fecha_inicio').value = today.toISOString().split('T')[0];
+    
+    // Establecer fecha de fin como 1 año después
+    const endDate = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
+    document.getElementById('fecha_fin').value = endDate.toISOString().split('T')[0];
+});
+</script>
+{% endblock %}

@@ -1,0 +1,8 @@
+Flask==2.3.3
+python-docx==1.1.2
+python-dateutil==2.8.2
+Flask-WTF==1.2.1
+WTForms==3.0.1
+Werkzeug==2.3.7
+num2words==0.5.13 # 2025-06-09: Added num2words for number to text conversion
+python-dotenv==1.0.1 # Opcional: lee la configuración de un fichero .env

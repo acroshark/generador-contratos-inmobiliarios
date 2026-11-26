@@ -1,0 +1,28 @@
+# Entornos virtuales y cachés de Python
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Configuración local: puede llevar claves y datos de la agencia
+.env
+instance/
+
+# Documentos generados: llevan datos personales de clientes
+*.docx
+*.doc
+*.pdf
+~$*
+
+# Registros y temporales
+*.log
+*.tmp
+*.bak
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

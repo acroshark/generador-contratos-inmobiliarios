@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="text-center">Propuesta de Arrendamiento</h1>
+    <p class="text-center">Complete todos los campos para generar el documento según el modelo detallado.</p>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('propuesta') }}">
+        
+        <h4>1. Partes y Oferta</h4>
+        <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+                <label for="arrendatario_nombre_tratamiento" class="form-label">Arrendatario (Ej: Don Nombre Apellido)</label>
+                <input type="text" class="form-control" id="arrendatario_nombre_tratamiento" name="arrendatario_nombre_tratamiento" value="{{ form_data.get('arrendatario_nombre_tratamiento', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="arrendatario_documento_completo" class="form-label">Documento Arrendatario (Ej: DNI 00000000T)</label>
+                <input type="text" class="form-control" id="arrendatario_documento_completo" name="arrendatario_documento_completo" value="{{ form_data.get('arrendatario_documento_completo', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="arrendatario_nacionalidad" class="form-label">Nacionalidad Arrendatario</label>
+                <input type="text" class="form-control" id="arrendatario_nacionalidad" name="arrendatario_nacionalidad" value="{{ form_data.get('arrendatario_nacionalidad', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="arrendatario_telefono" class="form-label">Teléfono Arrendatario</label>
+                <input type="tel" class="form-control" id="arrendatario_telefono" name="arrendatario_telefono" value="{{ form_data.get('arrendatario_telefono', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="arrendatario_email" class="form-label">Correo Electrónico Arrendatario</label>
+                <input type="email" class="form-control" id="arrendatario_email" name="arrendatario_email" value="{{ form_data.get('arrendatario_email', '') }}" required>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+                <label for="oferta_valida_hasta_fecha" class="form-label">Oferta válida hasta (fecha)</label>
+                <input type="date" class="form-control" id="oferta_valida_hasta_fecha" name="oferta_valida_hasta_fecha" value="{{ form_data.get('oferta_valida_hasta_fecha', '') }}" required>
+            </div>
+        </div>
+        <hr>
+        <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+                <label for="arrendador_nombre_tratamiento" class="form-label">Arrendador (Ej: Doña Nombre Apellido)</label>
+                <input type="text" class="form-control" id="arrendador_nombre_tratamiento" name="arrendador_nombre_tratamiento" value="{{ form_data.get('arrendador_nombre_tratamiento', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="arrendador_documento_completo" class="form-label">Documento Arrendador (Ej: NIF 00000000T)</label>
+                <input type="text" class="form-control" id="arrendador_documento_completo" name="arrendador_documento_completo" value="{{ form_data.get('arrendador_documento_completo', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="arrendador_nacionalidad" class="form-label">Nacionalidad Arrendador</label>
+                <input type="text" class="form-control" id="arrendador_nacionalidad" name="arrendador_nacionalidad" value="{{ form_data.get('arrendador_nacionalidad', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="arrendador_telefono" class="form-label">Teléfono Arrendador</label>
+                <input type="tel" class="form-control" id="arrendador_telefono" name="arrendador_telefono" value="{{ form_data.get('arrendador_telefono', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="arrendador_email" class="form-label">Correo Electrónico Arrendador</label>
+                <input type="email" class="form-control" id="arrendador_email" name="arrendador_email" value="{{ form_data.get('arrendador_email', '') }}" required>
+            </div>
+        </div>
+        <hr>
+        <div class="row mb-3">
+            <div class="col-md-5 mb-3">
+                <label for="propiedad_direccion_completa" class="form-label">Dirección Propiedad</label>
+                <input type="text" class="form-control" id="propiedad_direccion_completa" name="propiedad_direccion_completa" value="{{ form_data.get('propiedad_direccion_completa', '') }}" required>
+            </div>
+            <div class="col-md-2 mb-3">
+                <label for="propiedad_cp" class="form-label">C.P. Propiedad</label>
+                <input type="text" class="form-control" id="propiedad_cp" name="propiedad_cp" value="{{ form_data.get('propiedad_cp', '') }}" required>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label for="propiedad_provincia" class="form-label">Provincia Propiedad</label>
+                <input type="text" class="form-control" id="propiedad_provincia" name="propiedad_provincia" value="{{ form_data.get('propiedad_provincia', '') }}" required>
+            </div>
+            <div class="col-md-12 mb-3">
+                <label for="propiedad_composicion" class="form-label">Composición Propiedad (Ej: 3 HABITACIONES...)</label>
+                <input type="text" class="form-control" id="propiedad_composicion" name="propiedad_composicion" value="{{ form_data.get('propiedad_composicion', '') }}" required>
+            </div>
+        </div>
+
+        <h4>2. Precio</h4>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="precio_mensual" class="form-label">Precio mensual del alquiler (euros):</label>
+                <input type="number" step="0.01" class="form-control" id="precio_mensual" name="precio_mensual" value="{{ form_data.get('precio_mensual', '') }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="meses_adelantados_renta" class="form-label">Meses de renta a abonar por adelantado para la firma:</label>
+                <input type="number" class="form-control" id="meses_adelantados_renta" name="meses_adelantados_renta" value="{{ form_data.get('meses_adelantados_renta', '1') }}" min="1" required>
+            </div>
+        </div>
+
+        <h4>3. Duración y Tipo de Uso</h4>
+        <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+                <label for="contrato_fecha_inicio" class="form-label">Fecha Inicio Contrato</label>
+                <input type="date" class="form-control" id="contrato_fecha_inicio" name="contrato_fecha_inicio" value="{{ form_data.get('contrato_fecha_inicio', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="contrato_fecha_fin" class="form-label">Fecha Fin Contrato</label>
+                <input type="date" class="form-control" id="contrato_fecha_fin" name="contrato_fecha_fin" value="{{ form_data.get('contrato_fecha_fin', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="tipo_uso_vivienda" class="form-label">Tipo de Uso</label>
+                <select class="form-select" id="tipo_uso_vivienda" name="tipo_uso_vivienda" required>
+                    <option value="vivienda" {% if form_data.get('tipo_uso_vivienda') == 'vivienda' %}selected{% endif %}>Vivienda</option>
+                    <option value="distinto_vivienda" {% if form_data.get('tipo_uso_vivienda') == 'distinto_vivienda' %}selected{% endif %}>Uso distinto a vivienda</option>
+                </select>
+            </div>
+        </div>
+
+        <h4>4. Reserva y Penalización</h4>
+        <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+                <label for="reserva_forma_pago" class="form-label">Forma Pago Reserva/Honorarios</label>
+                <select class="form-select" id="reserva_forma_pago" name="reserva_forma_pago" required>
+                    <option value="efectivo" {% if form_data.get('reserva_forma_pago') == 'efectivo' %}selected{% endif %}>En efectivo</option>
+                    <option value="bancario" {% if form_data.get('reserva_forma_pago') == 'bancario' %}selected{% endif %}>Ingreso bancario</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-3" id="cuenta_bancaria_div" style="display: none;">
+                <label for="reserva_cuenta_bancaria" class="form-label">Cuenta Bancaria para Reserva/Honorarios</label>
+                <input type="text" class="form-control" id="reserva_cuenta_bancaria" name="reserva_cuenta_bancaria" value="{{ form_data.get('reserva_cuenta_bancaria', '') }}">
+            </div>
+        </div>
+
+        <h4>6. Desglose Importe Satisfecho</h4>
+        <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+                <label for="importe_satisfecho_fianza" class="form-label">Importe Fianza (€)</label>
+                <input type="number" step="0.01" class="form-control" id="importe_satisfecho_fianza" name="importe_satisfecho_fianza" value="{{ form_data.get('importe_satisfecho_fianza', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="importe_satisfecho_honorarios" class="form-label">Importe Honorarios Gestión (€)</label>
+                <input type="number" step="0.01" class="form-control" id="importe_satisfecho_honorarios" name="importe_satisfecho_honorarios" value="{{ form_data.get('importe_satisfecho_honorarios', '') }}" required>
+            </div>
+        </div>
+
+        <h4>7. Suministros</h4>
+        <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+                <label for="suministros_luz_gas_cargo" class="form-label">Luz y Gas a cargo de (Ej: ARRENDATARIA)</label>
+                <input type="text" class="form-control" id="suministros_luz_gas_cargo" name="suministros_luz_gas_cargo" value="{{ form_data.get('suministros_luz_gas_cargo', '') }}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="suministros_agua_incluida" class="form-label">Agua incluida en alquiler</label>
+                <select class="form-select" id="suministros_agua_incluida" name="suministros_agua_incluida" required>
+                    <option value="si" {% if form_data.get('suministros_agua_incluida') == 'si' %}selected{% endif %}>Sí (uso doméstico)</option>
+                    <option value="no" {% if form_data.get('suministros_agua_incluida') == 'no' %}selected{% endif %}>No (a cargo arrendatario)</option>
+                </select>
+            </div>
+        </div>
+
+        <h4>8. Jurisdicción</h4>
+        <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+                <label for="jurisdiccion_ciudad" class="form-label">Ciudad para Jurisdicción</label>
+                <input type="text" class="form-control" id="jurisdiccion_ciudad" name="jurisdiccion_ciudad" value="{{ form_data.get('jurisdiccion_ciudad', '') }}" required>
+            </div>
+        </div>
+
+        <h4>9. Firma del Documento</h4>
+        <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+                <label for="firma_lugar" class="form-label">Lugar de Firma</label>
+                <input type="text" class="form-control" id="firma_lugar" name="firma_lugar" value="{{ form_data.get('firma_lugar', '') }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="firma_fecha_documento" class="form-label">Fecha Firma Documento</label>
+                <input type="date" class="form-control" id="firma_fecha_documento" name="firma_fecha_documento" value="{{ form_data.get('firma_fecha_documento', '') }}" required>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4 mb-5">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary me-md-2">Volver</a>
+            <button type="submit" formaction="{{ url_for('propuesta') }}" class="btn btn-primary me-md-2">Generar Propuesta</button>
+            <button type="submit" formaction="{{ url_for('generar_contrato_arrendamiento') }}" class="btn btn-success">Generar Contrato</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Establecer la fecha actual por defecto para los campos de fecha relevantes
+    const today = new Date().toISOString().split('T')[0];
+    const ofertaValidaHasta = document.getElementById('oferta_valida_hasta_fecha');
+    if (ofertaValidaHasta && !ofertaValidaHasta.value) {
+        ofertaValidaHasta.value = today;
+    }
+    const contratoInicio = document.getElementById('contrato_fecha_inicio');
+    if (contratoInicio && !contratoInicio.value) {
+        contratoInicio.value = today;
+    }
+    const contratoFin = document.getElementById('contrato_fecha_fin');
+    if (contratoFin && !contratoFin.value) {
+        // Quizás añadir un mes por defecto o dejarlo vacío
+    }
+    const firmaFecha = document.getElementById('firma_fecha_documento');
+    if (firmaFecha && !firmaFecha.value) {
+        firmaFecha.value = today;
+    }
+
+    // Lógica para mostrar/ocultar campo de cuenta bancaria
+    const formaPagoSelect = document.getElementById('reserva_forma_pago');
+    const cuentaBancariaDiv = document.getElementById('cuenta_bancaria_div');
+    const cuentaBancariaInput = document.getElementById('reserva_cuenta_bancaria');
+
+    function toggleCuentaBancaria() {
+        if (formaPagoSelect.value === 'bancario') {
+            cuentaBancariaDiv.style.display = 'block';
+            cuentaBancariaInput.required = true;
+        } else {
+            cuentaBancariaDiv.style.display = 'none';
+            cuentaBancariaInput.required = false;
+            cuentaBancariaInput.value = ''; // Limpiar si se oculta
+        }
+    }
+
+    formaPagoSelect.addEventListener('change', toggleCuentaBancaria);
+    // Ejecutar al cargar por si hay datos de formulario previos (ej. error de validación)
+    toggleCuentaBancaria(); 
+});
+</script>
+{% endblock %}

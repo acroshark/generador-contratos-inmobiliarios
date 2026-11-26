@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4">Generador de Documentos Inmobiliarios</h1>
+    <p class="lead">Seleccione el tipo de documento que desea generar</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="form-container">
+            <form method="POST" action="{{ url_for('index') }}">
+                <div class="d-grid gap-3">
+                    <button type="submit" name="doc_type" value="propuesta" class="btn btn-primary btn-lg">
+                        <i class="bi bi-file-earmark-text"></i> Propuesta de Arrendamiento
+                    </button>
+                    <button type="submit" name="doc_type" value="contrato" class="btn btn-primary btn-lg">
+                        <i class="bi bi-file-earmark-text"></i> Contrato de Arrendamiento
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
